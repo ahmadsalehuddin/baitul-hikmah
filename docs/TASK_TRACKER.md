@@ -15,30 +15,30 @@ This living document tracks the status of all activities across the project, cle
 | **Phase 4** | Legacy Migration (223 Videos from Ceramah Downloader) | Claude Code | **COMPLETED** |
 | **Phase 5** | Total Frontend Rework & Admin Suite (Urus & Tambah) | Claude Code | **COMPLETED** |
 | **Phase 6** | Containerization, Cloudflare Tunnel & HP Z240 Deployment | Claude / Gemini / User | **COMPLETED** |
-| **Phase 7** | Frontend Redesign — Obra shadcn/ui ([spec §8](file:///home/ahmadsalehuddin/code/personal/baitul-hikmah/docs/architecture-specs.md)) | Claude & User | **IN PROGRESS** (7.1–7.5 implemented & deployed; user device review pending) |
-| **Phase 8** | Lokasi (place of the lecture) field ([spec §8.5](file:///home/ahmadsalehuddin/code/personal/baitul-hikmah/docs/architecture-specs.md)) | Claude & User | **DEPLOYED 2026-09-29** — awaiting System Owner review |
+| **Phase 7** | Frontend Redesign — Obra shadcn/ui ([spec §8](file:///home/ahmadsalehuddin/code/apps/baitul-hikmah/docs/architecture-specs.md)) | Claude & User | **IN PROGRESS** (7.1–7.5 implemented & deployed; user device review pending) |
+| **Phase 8** | Lokasi (place of the lecture) field ([spec §8.5](file:///home/ahmadsalehuddin/code/apps/baitul-hikmah/docs/architecture-specs.md)) | Claude & User | **DEPLOYED 2026-09-29** — awaiting System Owner review |
 
 ---
 
 ## Detailed Activity Checklist
 
 ### Phase 0: Architecture, Requirements & Rules Alignment
-- [x] **Gemini:** Formalize agent division of labor & constraints in [`GEMINI.md`](file:///home/ahmadsalehuddin/code/personal/baitul-hikmah/GEMINI.md).
+- [x] **Gemini:** Formalize agent division of labor & constraints in [`GEMINI.md`](file:///home/ahmadsalehuddin/code/apps/baitul-hikmah/GEMINI.md).
 - [x] **Gemini:** Inspect existing backend models & local storage layout.
 - [x] **Gemini:** Investigate legacy `ceramah-downloader` system (`ceramah.db`, 223 videos, storage paths).
 - [x] **Gemini:** Design decoupled multi-user architecture & Cloudflare Zero Trust authentication strategy.
 - [x] **Gemini:** Design isolated per-user playback tracking (`UserVideoProgress`) and favorites model.
 - [x] **Gemini:** Define strict hardware boundary (256GB SSD for code only, 2TB HDD for media & DB).
-- [x] **Gemini:** Create and finalize [`docs/architecture-specs.md`](file:///home/ahmadsalehuddin/code/personal/baitul-hikmah/docs/architecture-specs.md).
-- [x] **Gemini:** Update [`CLAUDE.md`](file:///home/ahmadsalehuddin/code/personal/baitul-hikmah/CLAUDE.md) with design token and architecture references.
-- [x] **Gemini:** Formulate Threat Model & Hardening Guidelines in [`docs/architecture-specs.md#7-security-architecture--threat-model`](file:///home/ahmadsalehuddin/code/personal/baitul-hikmah/docs/architecture-specs.md).
-- [x] **Gemini:** Establish living task tracker in [`docs/TASK_TRACKER.md`](file:///home/ahmadsalehuddin/code/personal/baitul-hikmah/docs/TASK_TRACKER.md).
+- [x] **Gemini:** Create and finalize [`docs/architecture-specs.md`](file:///home/ahmadsalehuddin/code/apps/baitul-hikmah/docs/architecture-specs.md).
+- [x] **Gemini:** Update [`CLAUDE.md`](file:///home/ahmadsalehuddin/code/apps/baitul-hikmah/CLAUDE.md) with design token and architecture references.
+- [x] **Gemini:** Formulate Threat Model & Hardening Guidelines in [`docs/architecture-specs.md#7-security-architecture--threat-model`](file:///home/ahmadsalehuddin/code/apps/baitul-hikmah/docs/architecture-specs.md).
+- [x] **Gemini:** Establish living task tracker in [`docs/TASK_TRACKER.md`](file:///home/ahmadsalehuddin/code/apps/baitul-hikmah/docs/TASK_TRACKER.md).
 
 ---
 
 ### Phase 1: Database Foundation & Seed Data
 *Target Implementer: Claude Code*
-- [x] **Claude:** Read [`CLAUDE.md`](file:///home/ahmadsalehuddin/code/personal/baitul-hikmah/CLAUDE.md) and [`docs/architecture-specs.md`](file:///home/ahmadsalehuddin/code/personal/baitul-hikmah/docs/architecture-specs.md).
+- [x] **Claude:** Read [`CLAUDE.md`](file:///home/ahmadsalehuddin/code/apps/baitul-hikmah/CLAUDE.md) and [`docs/architecture-specs.md`](file:///home/ahmadsalehuddin/code/apps/baitul-hikmah/docs/architecture-specs.md).
 - [x] **Claude:** Update `backend/app/models/schema.py`:
   - [x] Add `Role` enum (`admin`, `viewer`).
   - [x] Add `User` model (`id`, `email`, `display_name`, `role`, `avatar_url`, `created_at`).
@@ -134,7 +134,7 @@ This living document tracks the status of all activities across the project, cle
 ---
 
 ### Phase 7: Frontend Redesign — Obra shadcn/ui
-*Target Implementer: Claude Code · Requirements reviewed with User (2026-09-28) · Spec: [`docs/architecture-specs.md` §8](file:///home/ahmadsalehuddin/code/personal/baitul-hikmah/docs/architecture-specs.md) · Coding starts only on User's go-ahead.*
+*Target Implementer: Claude Code · Requirements reviewed with User (2026-09-28) · Spec: [`docs/architecture-specs.md` §8](file:///home/ahmadsalehuddin/code/apps/baitul-hikmah/docs/architecture-specs.md) · Coding starts only on User's go-ahead.*
 
 **7.0 Planning**
 - [x] **Claude & User:** Audit mockups vs live frontend; agree design rules (§8.1) and requirements (§8.3).
@@ -149,13 +149,13 @@ This living document tracks the status of all activities across the project, cle
 - [x] **Claude:** Port theme tokens (§8.2) unchanged; add approved `--warning` tokens.
 - [x] **Claude:** Add React Router with routes from §8.3.1 (incl. `?tonton=<id>`).
 - [x] **Claude:** Install required shadcn components (§8.3.2); add the approved `warning` variant to `alert.jsx` (§8.2 log).
-- **7.1 implementation notes** (details in [`architecture-specs.md` §8.4](file:///home/ahmadsalehuddin/code/personal/baitul-hikmah/docs/architecture-specs.md)): `npm run build` passes; legacy pages still render on the new foundation and were smoke-tested in a headless browser with a mocked API (routes, `?tonton` open/Back/refresh/unknown-id). The legacy pages themselves are unchanged apart from mechanical Tailwind-v4 renames and are fully replaced in 7.3.
+- **7.1 implementation notes** (details in [`architecture-specs.md` §8.4](file:///home/ahmadsalehuddin/code/apps/baitul-hikmah/docs/architecture-specs.md)): `npm run build` passes; legacy pages still render on the new foundation and were smoke-tested in a headless browser with a mocked API (routes, `?tonton` open/Back/refresh/unknown-id). The legacy pages themselves are unchanged apart from mechanical Tailwind-v4 renames and are fully replaced in 7.3.
 
 **7.2 Backend additions (§8.3.11)**
 - [x] **Claude:** Thumbnail upload + reset-to-default endpoints (admin, validated, path-contained).
 - [x] **Claude:** User text-size preference field + endpoint.
 - [x] **Claude:** `Video.series_number` field, auto-parse on download, backfill existing videos.
-- **7.2 implementation notes** (API shapes in [`architecture-specs.md` §8.4](file:///home/ahmadsalehuddin/code/personal/baitul-hikmah/docs/architecture-specs.md)): verified on a temp copy of the DB/media on port 8765 (live DB and media confirmed byte-identical afterwards). **Deployed to production 2026-09-29:** backend container rebuilt (columns added on startup), backfill run once (223 videos matched), DB backup at `~/baitul_hikmah.db.bak-before-7.2`. Future backend changes need `docker compose build backend && docker compose up -d --no-deps backend`.
+- **7.2 implementation notes** (API shapes in [`architecture-specs.md` §8.4](file:///home/ahmadsalehuddin/code/apps/baitul-hikmah/docs/architecture-specs.md)): verified on a temp copy of the DB/media on port 8765 (live DB and media confirmed byte-identical afterwards). **Deployed to production 2026-09-29:** backend container rebuilt (columns added on startup), backfill run once (223 videos matched), DB backup at `~/baitul_hikmah.db.bak-before-7.2`. Future backend changes need `docker compose build backend && docker compose up -d --no-deps backend`.
 
 **7.3 Pages & components**
 - [x] **Claude:** Navbar + profile menu + phone Sheet (§8.3.3). *(7.3a)*
@@ -167,7 +167,7 @@ This living document tracks the status of all activities across the project, cle
 - [x] **Claude:** Saiz Teks accessibility setting (§8.3.9).
 - [x] **Claude:** Responsive layouts for phone/tablet/desktop (§8.3.10).
 
-**Auth hardening (spec [§6](file:///home/ahmadsalehuddin/code/personal/baitul-hikmah/docs/architecture-specs.md) / §7.2)** — deployed 2026-09-29
+**Auth hardening (spec [§6](file:///home/ahmadsalehuddin/code/apps/baitul-hikmah/docs/architecture-specs.md) / §7.2)** — deployed 2026-09-29
 - [x] **Claude:** `ENVIRONMENT` setting (default `development`, `docker-compose.yml` sets `production`). In production `_extract_email()` never reads `X-Dev-User-Email` and has no admin fallback: no identity → 401 (also on the optional-user `GET /videos`). Dev behaviour unchanged.
 - [x] **Claude:** Cloudflare Access JWT verification (`Cf-Access-Jwt-Assertion`: RS256 signature via the team's JWKS, issuer, audience, expiry; identity is taken from the verified token; a mismatching `Cf-Access-Authenticated-User-Email` → 401). Active when `CF_ACCESS_TEAM_DOMAIN` and `CF_ACCESS_AUD` are set; if unset, production trusts the email header only and logs a warning.
 - [x] **Claude:** nginx no longer forwards a client-supplied `X-Dev-User-Email`; the production frontend bundle no longer sends it. Verified with a throwaway backend+nginx stack (no header 401, spoofed `X-Dev-User-Email` 401, `Cf-…-Email` viewer + spoofed `X-Dev-User-Email` stays viewer) and a 15-case JWT test (wrong key/audience/issuer, expired, `alg:none`, mismatch, forged email header).
@@ -185,7 +185,7 @@ This living document tracks the status of all activities across the project, cle
 - [x] **User (decision):** the tabs fade-in must not live in the generated `components/ui/tabs.jsx` (§8.1.2). Resolved: reverted `tabs.jsx` to generated state; the animation classes are `className` on the three `TabsContent` in `UrusPustakaPage.jsx` (spec §8.4 Phase 7.5).
 - [x] **Claude:** `batch-fetch` multi-URL: metadata lookups now run in parallel (`asyncio.gather` over `run_in_threadpool`); duplicate videos in one paste (same YouTube id, any URL form) and repeated invalid links are collapsed; fixed a pre-existing bug where every queued video except the last serialized as `{}`. Tested with a mocked `yt-dlp` (3 lookups of 1s each returned in ~1.1s).
 - [x] **Claude:** `npm run build` passes.
-- [x] **Claude:** Deployed to production 2026-09-29 (`docker compose build backend frontend && docker compose up -d --no-deps backend frontend`; commits `7b53b85`, `0914551`). Implementation notes: [`architecture-specs.md` §8.4 Phase 7.5](file:///home/ahmadsalehuddin/code/personal/baitul-hikmah/docs/architecture-specs.md).
+- [x] **Claude:** Deployed to production 2026-09-29 (`docker compose build backend frontend && docker compose up -d --no-deps backend frontend`; commits `7b53b85`, `0914551`). Implementation notes: [`architecture-specs.md` §8.4 Phase 7.5](file:///home/ahmadsalehuddin/code/apps/baitul-hikmah/docs/architecture-specs.md).
 - [ ] **User:** Test on the live site (hard-refresh): paste 3–5 links incl. a duplicate on Tambah Ceramah (one card per unique video, site stays responsive during the fetch); check card hover and Urus Pustaka tab transitions.
 
 **7.6 UI Enhancements (Pustaka Ceramah)**
@@ -197,7 +197,7 @@ This living document tracks the status of all activities across the project, cle
 - [ ] **User:** Test on the live site (hard-refresh): Sambung Tonton row sits above the breadcrumb/filters with extra space below it; speaker/date line on cards never wraps.
 
 ### Phase 8: Lokasi (place of the lecture)
-*Planned 2026-09-29, implemented and deployed 2026-09-29. Spec + implementation notes: [`architecture-specs.md` §8.5](file:///home/ahmadsalehuddin/code/personal/baitul-hikmah/docs/architecture-specs.md).*
+*Planned 2026-09-29, implemented and deployed 2026-09-29. Spec + implementation notes: [`architecture-specs.md` §8.5](file:///home/ahmadsalehuddin/code/apps/baitul-hikmah/docs/architecture-specs.md).*
 
 - [x] **User:** Go-ahead to start, and open items L1–L3 all resolved 2026-09-29. Go-ahead given; **implement in a new session**. Name: **Lokasi**.
 - [x] **Claude:** Backend: `Location` table + `Video.location_id`; `GET/POST/PUT/DELETE /locations` + `POST /locations/merge`; `PUT /videos/{id}` accepts `location_id` / `location_name`; nested `location` in video payloads.
@@ -214,7 +214,7 @@ This living document tracks the status of all activities across the project, cle
 - [ ] **User:** Review on the live site.
 
 ### Phase 9: Canonical ceramah title (`Koleksi Kitab | Siri N`)
-*Requested 2026-09-30. Spec + decisions + implementation notes: [`architecture-specs.md` §8.6](file:///home/ahmadsalehuddin/code/personal/baitul-hikmah/docs/architecture-specs.md). Implemented and deployed 2026-09-30.*
+*Requested 2026-09-30. Spec + decisions + implementation notes: [`architecture-specs.md` §8.6](file:///home/ahmadsalehuddin/code/apps/baitul-hikmah/docs/architecture-specs.md). Implemented and deployed 2026-09-30.*
 
 - [x] **User (decisions 2026-09-30):** stored (not derived) title; format `Koleksi Kitab | Siri N`; no Siri number → title unchanged; video card drops the Koleksi Kitab line and shows `Penceramah • Lokasi • date`; no field for the original YouTube title (DB backup is enough).
 - [x] **User:** confirmed T1 (revised: on new downloads, link only when the title starts with an *existing* Koleksi Kitab name and has a Siri; never create one automatically) and T2 (keep stored titles in sync on rename / Gabung / edit; hand-edited titles never touched); go-ahead given.

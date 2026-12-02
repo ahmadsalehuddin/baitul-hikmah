@@ -30,10 +30,10 @@ The primary goal is to fetch YouTube lecture videos via URL before they are remo
 ---
 
 ## Architectural Source of Truth & Design References
-- **Architecture Specifications:** [`docs/architecture-specs.md`](file:///home/ahmadsalehuddin/code/personal/baitul-hikmah/docs/architecture-specs.md) contains the authoritative data models (User, Role, UserVideoProgress, Video, Speaker, Collection), Cloudflare Zero Trust auth strategy, legacy migration plan, and storage rules.
-- **Figma UI Mockups:** [`docs/design/figma-ui/`](file:///home/ahmadsalehuddin/code/personal/baitul-hikmah/docs/design/figma-ui/) contains visual screenshots of pages (`Pustaka Ceramah Page.png`, `Menu Profile.png`, `Sunting Butiran Ceramah.png`, etc.).
-- **Figma Design Tokens:** [`docs/design/figma-variables/`](file:///home/ahmadsalehuddin/code/personal/baitul-hikmah/docs/design/figma-variables/) contains the exact JSON tokens for colors, shadows, typography, and spacing.
-- **Master Task Tracker:** [`docs/TASK_TRACKER.md`](file:///home/ahmadsalehuddin/code/personal/baitul-hikmah/docs/TASK_TRACKER.md) tracks project progress and task checklists. When completing an assigned task, update its checkbox (`[x]`).
+- **Architecture Specifications:** [`docs/architecture-specs.md`](file:///home/ahmadsalehuddin/code/apps/baitul-hikmah/docs/architecture-specs.md) contains the authoritative data models (User, Role, UserVideoProgress, Video, Speaker, Collection), Cloudflare Zero Trust auth strategy, legacy migration plan, and storage rules.
+- **Figma UI Mockups:** [`docs/design/figma-ui/`](file:///home/ahmadsalehuddin/code/apps/baitul-hikmah/docs/design/figma-ui/) contains visual screenshots of pages (`Pustaka Ceramah Page.png`, `Menu Profile.png`, `Sunting Butiran Ceramah.png`, etc.).
+- **Figma Design Tokens:** [`docs/design/figma-variables/`](file:///home/ahmadsalehuddin/code/apps/baitul-hikmah/docs/design/figma-variables/) contains the exact JSON tokens for colors, shadows, typography, and spacing.
+- **Master Task Tracker:** [`docs/TASK_TRACKER.md`](file:///home/ahmadsalehuddin/code/apps/baitul-hikmah/docs/TASK_TRACKER.md) tracks project progress and task checklists. When completing an assigned task, update its checkbox (`[x]`).
 
 ---
 
@@ -100,4 +100,4 @@ Restarting the backend interrupts running downloads — check for pending/downlo
    - "Penceramah" (Speaker/Lecturer)
    - "Urus Pustaka" (Manage Library)
    - "Lokasi" (Place of the lecture — spec §8.5; not "Tempat")
-4. **Design System (Strict):** All frontend UI must use official shadcn/ui components (Obra shadcn/ui kit) styled only through the theme tokens. Never hand-roll components, use arbitrary values, or change the theme without the System Owner's explicit permission. Full rules: [`docs/architecture-specs.md` §8.1](file:///home/ahmadsalehuddin/code/personal/baitul-hikmah/docs/architecture-specs.md).
+4. **Design System (Strict):** All frontend UI must use official shadcn/ui components (Obra shadcn/ui kit) styled only through the theme tokens. Never hand-roll components, use arbitrary values, or change the theme without the System Owner's explicit permission. Full rules: [`docs/architecture-specs.md` §8.1](file:///home/ahmadsalehuddin/code/apps/baitul-hikmah/docs/architecture-specs.md).

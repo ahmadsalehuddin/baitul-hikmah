@@ -8,7 +8,7 @@
 ## 1. System Overview & Hardware Constraints
 
 - **Host Machine:** HP Z240 Workstation (Ubuntu Server)
-- **Primary OS Drive:** 256GB SSD (`/home/ahmadsalehuddin/code/personal/baitul-hikmah`)
+- **Primary OS Drive:** 256GB SSD (`/home/ahmadsalehuddin/code/apps/baitul-hikmah`)
   - **Rule:** Strictly for codebase, dependencies (`node_modules`, `venv`), and config. **NO media files or large DBs on SSD.**
 - **Media & Storage Drive:** 2TB HDD mounted at `/mnt/storage`
   - Dedicated Baitul Hikmah directory: `/mnt/storage/media/baitul-hikmah`
