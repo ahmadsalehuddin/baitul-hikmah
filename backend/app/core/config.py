@@ -24,8 +24,12 @@ VIDEOS_DIR.mkdir(parents=True, exist_ok=True)
 THUMBNAILS_DIR.mkdir(parents=True, exist_ok=True)
 AUDIO_DIR.mkdir(parents=True, exist_ok=True)
 
-# Database file location
-DATABASE_URL = f"sqlite:///{STORAGE_DIR / 'baitul_hikmah.db'}"
+# Database file location. Production sets DATABASE_PATH (docker-compose.yml): a Docker volume on the
+# server's NVMe SSD, so the live database is on a different disk from the media and from its backups
+# (both on the HDD). Without it (local development), the database sits next to the media as before.
+DATABASE_PATH = Path(os.getenv("DATABASE_PATH", str(STORAGE_DIR / "baitul_hikmah.db")))
+DATABASE_PATH.parent.mkdir(parents=True, exist_ok=True)
+DATABASE_URL = f"sqlite:///{DATABASE_PATH}"
 
 # Runtime environment. Anything other than "production" is local development, where the
 # X-Dev-User-Email header and the admin fallback are allowed (docs/architecture-specs.md §6.2, §7.2).

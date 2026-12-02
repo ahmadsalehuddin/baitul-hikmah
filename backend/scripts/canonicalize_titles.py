@@ -5,7 +5,7 @@ Videos whose new title would be identical to another video's (same Koleksi Kitab
 and listed for manual review. Idempotent. Copies the database to `<db>.bak-<timestamp>` before
 writing (skipped on --dry-run); that backup is the only copy of the original YouTube titles.
 
-Run from `backend/` (uses STORAGE_DIR / the real DB unless env vars point elsewhere):
+Run from `backend/` (uses DATABASE_PATH / the real DB unless env vars point elsewhere):
   ./venv/bin/python scripts/canonicalize_titles.py --dry-run
   ./venv/bin/python scripts/canonicalize_titles.py
 """
@@ -20,7 +20,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from sqlmodel import Session, select
 from app.core.database import engine, init_db
-from app.core.config import DATABASE_URL, STORAGE_DIR
+from app.core.config import DATABASE_PATH, DATABASE_URL
 from app.models.schema import Collection, Video
 from app.services.titles import canonical_title
 
@@ -28,7 +28,7 @@ SAMPLE_SIZE = 8
 
 
 def backup_database() -> Path:
-    source = STORAGE_DIR / "baitul_hikmah.db"
+    source = DATABASE_PATH
     target = source.with_name(f"{source.name}.bak-{datetime.now():%Y%m%d-%H%M%S}")
     shutil.copy2(source, target)
     return target

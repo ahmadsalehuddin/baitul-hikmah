@@ -4,7 +4,7 @@ One-off backfill: link existing videos to a Lokasi taken from the 3rd segment of
 place segment are left empty. Only fills videos whose location_id is still empty; never overwrites.
 Idempotent. Copies the database to `<db>.bak-<timestamp>` before writing (skipped on --dry-run).
 
-Run from `backend/` (uses STORAGE_DIR / the real DB unless env vars point elsewhere):
+Run from `backend/` (uses DATABASE_PATH / the real DB unless env vars point elsewhere):
   ./venv/bin/python scripts/backfill_location.py --dry-run
   ./venv/bin/python scripts/backfill_location.py
 """
@@ -19,7 +19,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from sqlmodel import Session, select
 from app.core.database import engine, init_db
-from app.core.config import DATABASE_URL, STORAGE_DIR
+from app.core.config import DATABASE_PATH, DATABASE_URL
 from app.models.schema import Video
 from app.services.locations import (
     MIN_SEGMENTS_WITH_PLACE, PLACE_SEGMENT_INDEX, get_or_create_location, title_segments,
@@ -27,7 +27,7 @@ from app.services.locations import (
 
 
 def backup_database() -> Path:
-    source = STORAGE_DIR / "baitul_hikmah.db"
+    source = DATABASE_PATH
     target = source.with_name(f"{source.name}.bak-{datetime.now():%Y%m%d-%H%M%S}")
     shutil.copy2(source, target)
     return target

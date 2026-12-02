@@ -15,7 +15,7 @@
   - Subdirectories:
     - `/mnt/storage/media/baitul-hikmah/videos/*.mp4`
     - `/mnt/storage/media/baitul-hikmah/thumbnails/*.webp`
-    - `/mnt/storage/media/baitul-hikmah/baitul_hikmah.db`
+    - Database: not here since 2026-12-02. Docker volume `baitul-hikmah_data` on the NVMe SSD, `DATABASE_PATH=/data/baitul_hikmah.db` (see `docker-compose.yml`); nightly backups in `/mnt/storage/backups/baitul-hikmah/db/`
   - Legacy directory (Read-only for migration): `/mnt/storage/media/ceramah`
 
 ---
@@ -651,7 +651,7 @@ The "Fungsi Baharu Sedang Dibangunkan" mockup is obsolete. Redesign keeps all li
 - **Router `app/api/locations.py`** (included in `main.py`): `GET /api/locations` (public, sorted by name, each with `video_count`); admin-only `POST /api/locations` (409 on duplicate name, case-insensitive), `PUT /api/locations/{id}` (rename; 409 if another Lokasi has that name), `DELETE /api/locations/{id}` (409 with a Malay `detail` while videos use it), `POST /api/locations/merge` (`source_location_id`, `target_location_id`). Names: max 200 chars, blank rejected (400).
 - **Videos:** `PUT /api/videos/{id}` accepts `location_id` (404 if it does not exist) or `location_name` (find-or-create; wins over the id, like `speaker_name`). `GET /api/videos` and `GET /api/progress/continue-watching` items carry `location: {id, name} | null`. `GET /api/videos/{id}` is still the raw `Video`, so it has `location_id` only (no nested object) — the player and Sunting use the list items.
 - **Auto-fill in `batch-fetch`:** applied to newly queued videos and to retried ones that have no Lokasi yet; never overwrites an existing Lokasi. Verified: `masjid as sobirin` (case differs) links the known one; `Surau Al Amin Muar` creates and links; a 4-segment title without a keyword, a 3-segment title and a title without pipes stay empty; a forced exception in the auto-fill still returns 200 and queues the download.
-- **Backfill `backend/scripts/backfill_location.py`:** `--dry-run` supported; copies the DB to `baitul_hikmah.db.bak-<timestamp>` (in the storage dir) before writing; links from the 3rd segment of titles with ≥4 segments; never overwrites. Each run makes a backup, even when there is nothing to change. **Already run on the live DB (2026-09-29): 66 linked.** To re-run, from the host: `cd backend && ./venv/bin/python scripts/backfill_location.py --dry-run`, then without `--dry-run`.
+- **Backfill `backend/scripts/backfill_location.py`:** `--dry-run` supported; copies the DB to `baitul_hikmah.db.bak-<timestamp>` (next to the database, i.e. in the `DATABASE_PATH` folder) before writing; links from the 3rd segment of titles with ≥4 segments; never overwrites. Each run makes a backup, even when there is nothing to change. **Already run on the live DB (2026-09-29): 66 linked.** To re-run, from the host: `cd backend && ./venv/bin/python scripts/backfill_location.py --dry-run`, then without `--dry-run`.
 - **Bug fixed while testing — Gabung orphaned videos.** `merge_collections` set `collection_id` on each video, then deleted the source; SQLAlchemy then nulled the FK of every video still listed in `source.videos`, so the moved videos ended up with **no** collection (on the DB copy: merging a 21-video collection into a 30-video one left 30, not 51). Fixed in both `merge_collections` and the new `merge_locations` with one bulk `UPDATE` (returns the real moved count) before the delete. **Checked 2026-09-29: the live DB has no orphaned videos** (every video has an existing Koleksi Kitab), so no repair was needed.
 
 **Frontend**

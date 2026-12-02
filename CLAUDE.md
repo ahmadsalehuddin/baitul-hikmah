@@ -16,16 +16,16 @@ The primary goal is to fetch YouTube lecture videos via URL before they are remo
 
 ### Backend (`/backend`)
 - **Framework:** FastAPI (Python 3.11+) + Uvicorn
-- **Database:** SQLite via SQLModel (`storage/baitul_hikmah.db`)
+- **Database:** SQLite via SQLModel. Path from `DATABASE_PATH` (production: `/data/baitul_hikmah.db` in the Docker volume `baitul-hikmah_data`); without it, `<STORAGE_DIR>/baitul_hikmah.db` (local: `storage/baitul_hikmah.db`)
 - **Downloader Engine:** `yt-dlp` with ffmpeg conversion to MP4 and WebP thumbnails
 - **Streaming:** HTTP 206 Partial Content (HTTP Byte Range Requests) for instant video scrubbing on iOS Safari and modern browsers.
 
 ### Storage Layout (Dedicated folder on 2TB HDD at `/mnt/storage/media/baitul-hikmah`)
 - `/mnt/storage/media/baitul-hikmah/videos/*.mp4` — Downloaded lecture videos.
 - `/mnt/storage/media/baitul-hikmah/thumbnails/*.webp` — Extracted video thumbnails.
-- `/mnt/storage/media/baitul-hikmah/baitul_hikmah.db` — SQLite database with `Video`, `Speaker`, `Collection` models.
+- `/mnt/storage/media/baitul-hikmah/audio/` — Extracted audio.
 - Note: The existing `/mnt/storage/media/ceramah` folder remains completely untouched and isolated.
-- The app codebase is on the 256GB SSD, while media and DB live in `/mnt/storage/media/baitul-hikmah` on the 2TB drive.
+- The app codebase and the live SQLite database (Docker volume `baitul-hikmah_data`, mounted at `/data`; models `Video`, `Speaker`, `Collection`, …) are on the NVMe SSD; media lives in `/mnt/storage/media/baitul-hikmah` on the 2TB HDD. Nightly database backups go to `/mnt/storage/backups/baitul-hikmah/db/` (run by the z240-server ops repo), so the live database and its backups are on different disks (moved 2026-12-02).
 
 ---
 
